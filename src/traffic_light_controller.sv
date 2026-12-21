@@ -35,8 +35,44 @@ module traffic_light_controller #(
 
 	state_t state, next_state;
 
-
+	// next state 
+	always_ff @(posedge sys_clk) begin
+		if (!sys_rst_n) state <= S_ALL_RED;
+		else state <= next_state;
+	end
 	
+	// next state logic
+	always_comb begin
+		next_state = state;
+		if (!sys_rst_n) next_state = S_L1_G;
+		else begin
+			if (l1_timer_up)
+				next_state <= S_L1_Y;
+			else if (l2_timer_up)
+				next_state <= S_L2_Y;
+			else if (l3_timer_up)
+				next_state <= S_L3_Y;
+			else if (l1_yellow_up)
+				next_state <= S_ALL_RED;
+			else if (l2_yellow_up)
+				next_state <= S_ALL_RED;
+			else if (l3_yellow_up)
+				next_state <= S_ALL_RED;
+			else if (state == S_ALL_RED && coming_from == L1)
+				next_state <= S_L2_G;
+			else if (state == S_ALL_RED && coming_from == L2)
+				next_state <= S_L3_G;
+			else if (state == S_ALL_RED && coming_from == L3)
+				next_state <= S_L1_G;
+		end
+	end
+
+	// output logic
+	always_comb begin
+		case (state)
+			S_L1_G: 
+
+		endcase
 endmodule	
 
 module clk_div #(
