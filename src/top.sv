@@ -66,7 +66,7 @@ module pwm #(
 		else 
 		begin
 			if (pwm_counter == MAX - 1)
-				pwm_counter <= '0
+				pwm_counter <= '0;
 			else
 				pwm_counter <= pwm_counter + 1'b1;
 		end
