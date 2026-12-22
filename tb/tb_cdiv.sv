@@ -1,6 +1,6 @@
 `timescale 1ns/1ns
 
-module tb_traffic_clk_div();
+module tb_cdiv();
 
 
    logic sys_clk, sys_rst_n, cross_request;
