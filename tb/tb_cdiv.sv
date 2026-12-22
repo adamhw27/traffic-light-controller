@@ -3,7 +3,8 @@
 module tb_traffic_clk_div();
 
 
-   logic sys_clk, sys_rst_n, cross_request, light_one, light_two, light_three, pedestrian_crossing;
+   logic sys_clk, sys_rst_n, cross_request;
+   logic [2:0] light_one, light_two, light_three, pedestrian_crossing;
 
 
    traffic_light_controller #(
@@ -31,7 +32,7 @@ module tb_traffic_clk_div();
 	    repeat(10) @(posedge sys_clk);
 	    sys_rst_n = 1;
 
-	    repeat(10000) @(posedge sys_clk);
+	    repeat(100000) @(posedge sys_clk);
 
 	    $finish;
     end
